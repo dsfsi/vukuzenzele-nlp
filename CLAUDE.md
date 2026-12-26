@@ -35,7 +35,7 @@ There is no test suite; `test_environment.py` only checks the Python version.
 `data/raw/` (PDFs) → `vukuzenzele-extract.py` → `data/interim/` → **manual cleanup** → `data/processed/{edition}/` → alignment pipeline → `data/opt_aligned_out/aligned-{src}-{tgt}.jsonl`
 
 - Processed files are named `{edition}-vukuzenzele-{lang}-{story}.txt`, e.g. `2018-01-ed1-vukuzenzele-eng-07.txt`. Edition format is `YYYY-MM-edN`.
-- The processed file layout is positional: line 1 is the title, line 2 is blank, line 3 is the author, line 4 is blank, and the body follows. `processed_to_json(l).py` parses it by line index (`processed_to_jsonl.py` starts the body at index 5, so it skips the first body line).
+- The processed file layout is positional: line 1 is the title, line 2 is blank, line 3 is the author, line 4 is blank, and the body follows. `processed_to_json(l).py` parses it by line index (the body starts at index 4).
 - The language is detected everywhere by regex on the filename (`afr|eng|nso|nbl|sot|ssw|tsn|tso|ven|xho|zul`).
 
 ### Sentence alignment (`src/sentence_alignment/`)

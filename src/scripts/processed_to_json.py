@@ -55,7 +55,7 @@ def extract_text(txt_path):
             out['author'] = line
         elif i == 3:
             continue
-        elif i > 4:
+        elif i > 3:
             text += line
     out['text'] = text
     return out
